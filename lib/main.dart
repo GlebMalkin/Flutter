@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'gear_container.dart';
+import 'screens/gear_demo_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         useMaterial3: true,
       ),
-      home: const GearContainer(),
+      home: GearDemoScreen(),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/gear.dart';
 import '../widgets/gear_table.dart';
+import 'gear_demo_screen.dart';
 
 class GearListScreen extends StatelessWidget {
   final List<Gear> gears;
@@ -27,10 +28,27 @@ class GearListScreen extends StatelessWidget {
         onRent: onRent,
         onDelete: onDelete,
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: onAdd,
-        child: const Icon(Icons.add),
-      ),
-    );
+      floatingActionButton: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => GearDemoScreen()),
+              );
+            },
+            child: const Icon(Icons.image),
+            heroTag: "demo_btn",
+          ),
+          SizedBox(height: 10), // ← Исправлено: SizedBox с заглавной S
+          FloatingActionButton(
+            onPressed: onAdd,
+            child: const Icon(Icons.add),
+            heroTag: "add_btn",
+          ),
+        ],
+      ), // ← Закрывающая скобка для Column
+    ); // ← Закрывающая скобка для Scaffold
   }
 }
