@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
-import 'gear_container.dart';
-import 'screens/gear_demo_screen.dart';
+import 'ui/widgets/user_state_provider.dart';
+import 'ui/screens/home_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const AppWrapper());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AppWrapper extends StatelessWidget {
+  const AppWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Аренда туристического снаряжения',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        useMaterial3: true,
+    return UserStateProvider(
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Аренда туристического снаряжения',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+          useMaterial3: true,
+        ),
+        home: const HomeScreen(),
       ),
-      home: GearDemoScreen(),
     );
   }
 }

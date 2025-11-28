@@ -1,37 +1,28 @@
-import '../models/gear.dart';
+import '../data/models/gear_item.dart';
 
 class GearService {
-  final List<Gear> _gears = [];
-  List<Gear> get allGears => List.unmodifiable(_gears);
-  List<Gear> get availableGears => _gears.where((g) => !g.isRented).toList();
-  List<Gear> get rentedGears => _gears.where((g) => g.isRented).toList();
+  final List<GearItem> _gearList = [
+    const GearItem(
+      id: '1',
+      name: 'Палатка 2-х местная',
+      description: 'Легкая и прочная палатка для походов',
+      pricePerDay: 500.0,
+    ),
+    const GearItem(
+      id: '2',
+      name: 'Рюкзак 70л',
+      description: 'Вместительный рюкзак для многодневных походов',
+      pricePerDay: 300.0,
+    ),
+    const GearItem(
+      id: '3',
+      name: 'Спальник -10°C',
+      description: 'Теплый спальник для низких температур',
+      pricePerDay: 200.0,
+    ),
+  ];
 
-  void addGear(String title, {String? description}) {
-    final newGear = Gear(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      title: title,
-      description: description,
-    );
-    _gears.add(newGear);
-  }
-
-  void rentGear(String id) {
-    final index = _gears.indexWhere((g) => g.id == id);
-    if (index != -1) {
-      final gear = _gears[index];
-      _gears[index] = gear.copyWith(isRented: true);
-    }
-  }
-
-  void returnGear(String id) {
-    final index = _gears.indexWhere((g) => g.id == id);
-    if (index != -1) {
-      final gear = _gears[index];
-      _gears[index] = gear.copyWith(isRented: false);
-    }
-  }
-
-  void deleteGear(String id) {
-    _gears.removeWhere((g) => g.id == id);
+  List<GearItem> getAvailableGear() {
+    return _gearList;
   }
 }
