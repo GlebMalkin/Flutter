@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'di/locator.dart';
 import 'ui/widgets/user_state_provider.dart';
 import 'ui/screens/home_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  setupLocator(); // Инициализируем GetIt ДО запуска приложения
   runApp(const AppWrapper());
 }
 

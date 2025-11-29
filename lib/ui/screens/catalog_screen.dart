@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../di/locator.dart';
 import '../../data/models/gear_item.dart';
+import '../../services/gear_service.dart';
 import '../widgets/user_state_provider.dart';
 import '../../services/user_state.dart';
 import 'profile_screen.dart';
@@ -19,7 +20,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   @override
   void initState() {
     super.initState();
-    _gearList = serviceLocator.gearService.getAvailableGear();
+    _gearList = getIt<GearService>().getAvailableGear();
   }
 
   @override
@@ -80,7 +81,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     padding: const EdgeInsets.all(12.0),
                     child: Row(
                       children: [
-                        // Иконка слева
+
                         Container(
                           width: 60,
                           height: 60,
@@ -91,7 +92,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           child: Icon(Icons.forest, color: Colors.green[700]),
                         ),
                         const SizedBox(width: 12),
-                        // Информация о товаре
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,7 +125,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ],
                           ),
                         ),
-                        // Кнопка добавления в корзину
+
                         IconButton(
                           icon: const Icon(Icons.add_shopping_cart, color: Colors.green),
                           onPressed: () => _addToCart(gear.id, gear.name),

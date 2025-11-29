@@ -1,11 +1,8 @@
+import 'package:get_it/get_it.dart';
 import '../services/gear_service.dart';
 
-class ServiceLocator {
-  static final ServiceLocator _instance = ServiceLocator._internal();
-  factory ServiceLocator() => _instance;
-  ServiceLocator._internal();
+final getIt = GetIt.instance;
 
-  final GearService gearService = GearService();
-}
-
-final serviceLocator = ServiceLocator();
+void setupLocator() {
+  getIt.registerLazySingleton<GearService>(() => GearService());
+  }

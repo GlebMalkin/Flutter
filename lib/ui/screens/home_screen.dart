@@ -23,7 +23,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _onUserStateChanged() {
     setState(() {
-      // Принудительно обновляем состояние при изменении UserState
     });
   }
 
